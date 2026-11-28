@@ -34,6 +34,55 @@ import { useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import "./Products.css";
 
+// =========================
+// CATEGORY EMOJI MAP
+// Matched by lowercase category name.
+// New categories from the API get an emoji
+// automatically - nothing is hardcoded here.
+// =========================
+
+const CATEGORY_EMOJIS = [
+    {
+        match: ["grocery", "food", "kiryana", "kirana"],
+        emoji: "🛒",
+    },
+    { match: ["electronic"], emoji: "📱" },
+    {
+        match: ["clothing", "fashion", "apparel", "garment"],
+        emoji: "👕",
+    },
+    { match: ["footwear", "shoe"], emoji: "👟" },
+    { match: ["home", "kitchen"], emoji: "🏠" },
+    {
+        match: ["beauty", "personal", "cosmetic"],
+        emoji: "💄",
+    },
+    {
+        match: ["health", "pharmacy", "medicine", "medical"],
+        emoji: "💊",
+    },
+    { match: ["mobile", "accessor"], emoji: "🎧" },
+    { match: ["stationery", "office"], emoji: "📎" },
+    { match: ["hardware", "tool"], emoji: "🔧" },
+    { match: ["toy", "game"], emoji: "🧸" },
+    { match: ["sport", "fitness", "gym"], emoji: "⚽" },
+    { match: ["furniture"], emoji: "🪑" },
+    { match: ["auto", "vehicle", "car", "bike"], emoji: "🚗" },
+];
+
+function getCategoryEmoji(name) {
+    const lower = (name || "").toLowerCase();
+
+    for (const entry of CATEGORY_EMOJIS) {
+        if (entry.match.some((word) => lower.includes(word))) {
+            return entry.emoji;
+        }
+    }
+
+    return "🛍️";
+}
+
+
 function Products() {
     const navigate = useNavigate();
 
@@ -224,6 +273,22 @@ function Products() {
     ]);
 
     // =========================
+    // PRODUCT COUNT PER CATEGORY
+    // (shown as a badge on each chip)
+    // =========================
+
+    const categoryCounts = useMemo(() => {
+        const counts = {};
+
+        products.forEach((product) => {
+            const key = String(product.category_id);
+            counts[key] = (counts[key] || 0) + 1;
+        });
+
+        return counts;
+    }, [products]);
+
+    // =========================
     // CLEAR FILTERS
     // =========================
 
@@ -290,39 +355,6 @@ function Products() {
                         }}
                     />
 
-                    {/* CATEGORY */}
-
-                    <FormControl fullWidth>
-                        <InputLabel>
-                            Category
-                        </InputLabel>
-
-                        <Select
-                            value={categoryFilter}
-                            label="Category"
-                            onChange={(e) =>
-                                setCategoryFilter(
-                                    e.target.value
-                                )
-                            }
-                        >
-                            <MenuItem value="all">
-                                All Categories
-                            </MenuItem>
-
-                            {categories.map(
-                                (category) => (
-                                    <MenuItem
-                                        key={category.id}
-                                        value={category.id}
-                                    >
-                                        {category.name}
-                                    </MenuItem>
-                                )
-                            )}
-                        </Select>
-                    </FormControl>
-
                     {/* STOCK */}
 
                     <FormControl fullWidth>
@@ -367,6 +399,58 @@ function Products() {
                         Clear
                     </Button>
 
+                </Box>
+
+                {/* ================= CATEGORY CHIPS ================= */}
+                {/* Animated chips replace the old category dropdown. */}
+                {/* They use the same filter values ("all" or category.id). */}
+
+                <Box className="category-chips-row">
+                    <button
+                        type="button"
+                        className={`category-chip ${
+                            categoryFilter === "all" ? "active" : ""
+                        }`}
+                        style={{ animationDelay: "0ms" }}
+                        onClick={() => setCategoryFilter("all")}
+                    >
+                        <span className="chip-icon">🛍️</span>
+                        <span className="chip-label">All</span>
+                        <span className="chip-count">
+                            {products.length}
+                        </span>
+                    </button>
+
+                    {categories.map((category, index) => (
+                        <button
+                            type="button"
+                            key={category.id}
+                            className={`category-chip ${
+                                String(categoryFilter) ===
+                                String(category.id)
+                                    ? "active"
+                                    : ""
+                            }`}
+                            style={{
+                                animationDelay: `${(index + 1) * 40}ms`,
+                            }}
+                            onClick={() =>
+                                setCategoryFilter(category.id)
+                            }
+                        >
+                            <span className="chip-icon">
+                                {getCategoryEmoji(category.name)}
+                            </span>
+                            <span className="chip-label">
+                                {category.name}
+                            </span>
+                            <span className="chip-count">
+                                {categoryCounts[
+                                    String(category.id)
+                                ] || 0}
+                            </span>
+                        </button>
+                    ))}
                 </Box>
 
             </Card>
@@ -462,10 +546,13 @@ function Products() {
 
                 /* ================= PRODUCT GRID ================= */
 
-                <Box className="products-grid">
+                <Box
+                    className="products-grid grid-animated"
+                    key={`${categoryFilter}-${search}-${stockFilter}`}
+                >
 
                     {filteredProducts.map(
-                        (product) => {
+                        (product, index) => {
 
                             const stock =
                                 Number(
@@ -492,7 +579,10 @@ function Products() {
                             return (
                                 <Card
                                     key={product.id}
-                                    className="product-card"
+                                    className="product-card card-enter"
+                                    style={{
+                                        animationDelay: `${Math.min(index, 11) * 40}ms`,
+                                    }}
                                 >
 
                                     <CardContent>

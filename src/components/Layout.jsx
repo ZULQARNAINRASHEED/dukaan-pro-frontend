@@ -30,6 +30,8 @@ import {
     Logout,
     Close,
     WarningAmberRounded,
+    PeopleOutlined,
+    TrendingUp,
 } from "@mui/icons-material";
 
 import { useLocation, useNavigate } from "react-router-dom";
@@ -79,6 +81,26 @@ function Layout({ children }) {
             label: "Reports",
             path: "/reports",
             icon: <AssessmentOutlined />,
+        },
+        {
+            label: "Customers",
+            path: "/customers",
+            icon: <PeopleOutlined />,
+        },
+        {
+            label: "Suppliers",
+            path: "/suppliers",
+            icon: <LocalShippingOutlined />,
+        },
+        {
+            label: "Expenses",
+            path: "/expenses",
+            icon: <ReceiptLongOutlined />,
+        },
+        {
+            label: "Profit Report",
+            path: "/reports/profit",
+            icon: <TrendingUp />,
         },
     ];
 
@@ -164,6 +186,14 @@ function Layout({ children }) {
                                 ? "Stock"
                                 : location.pathname === "/reports"
                                 ? "Reports"
+                                : location.pathname === "/customers"
+                                ? "Customers"
+                                : location.pathname === "/suppliers"
+                                ? "Suppliers"
+                                : location.pathname === "/expenses"
+                                ? "Expenses"
+                                : location.pathname === "/reports/profit"
+                                ? "Profit Report"
                                 : location.pathname === "/settings"
                                 ? "Settings"
                                 : "Dukaan Pro"}

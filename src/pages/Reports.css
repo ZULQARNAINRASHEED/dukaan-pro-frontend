@@ -1,234 +1,832 @@
-.reports-page {
+/* =========================================
+   REGISTER PAGE — SPLIT LAYOUT
+   Full page, branded, animated
+========================================= */
+
+.register-page {
     min-height: 100vh;
-    padding: 30px 0 50px;
+    width: 100%;
+    background: #0b0d12;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
-.reports-header {
-    margin-bottom: 30px;
+/* =========================================
+   BACKGROUND ORBS + DOTS
+========================================= */
+
+.register-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
 }
 
-.reports-eyebrow {
-    color: #8b5cf6 !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    letter-spacing: 2px !important;
+.register-orb-one {
+    width: 340px;
+    height: 340px;
+    background: rgba(139, 92, 246, 0.14);
+    top: -120px;
+    left: 38%;
+    animation: orbFloat 12s ease-in-out infinite alternate;
 }
 
-.reports-title {
-    color: #ffffff !important;
-    font-size: 32px !important;
-    font-weight: 800 !important;
-    margin-top: 5px !important;
+.register-orb-two {
+    width: 320px;
+    height: 320px;
+    background: rgba(6, 182, 212, 0.1);
+    bottom: -140px;
+    right: -100px;
+    animation: orbFloat 14s ease-in-out infinite alternate-reverse;
 }
 
-.reports-description {
-    color: #94a3b8 !important;
-    margin-top: 5px !important;
+.register-orb-three {
+    width: 220px;
+    height: 220px;
+    background: rgba(34, 197, 94, 0.08);
+    top: 45%;
+    left: 42%;
+    animation: orbFloat 10s ease-in-out infinite alternate;
 }
 
-.reports-section-title {
-    color: #ffffff !important;
-    font-size: 18px !important;
-    font-weight: 700 !important;
-    margin-bottom: 15px !important;
+.register-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.07) 1px,
+        transparent 1px
+    );
+    background-size: 26px 26px;
+    pointer-events: none;
+    z-index: 0;
 }
 
-.reports-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 30px;
+/* =========================================
+   LEFT — BRAND PANEL
+========================================= */
+
+.register-brand-panel {
+    flex: 0 0 45%;
+    max-width: 560px;
+    background: linear-gradient(
+        155deg,
+        #8b5cf6 0%,
+        #6d28d9 42%,
+        #0e7490 100%
+    );
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    z-index: 1;
+    animation: panelSlide 0.7s ease both;
 }
 
-.report-card {
-    min-height: 130px;
-    padding: 22px !important;
-    border-radius: 16px !important;
-    background: #0e1118 !important;
-    border: 1px solid rgba(255, 255, 255, 0.06);
+.brand-panel-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+}
+
+.brand-panel-orb-one {
+    width: 260px;
+    height: 260px;
+    background: rgba(255, 255, 255, 0.16);
+    top: -80px;
+    right: -60px;
+    animation: orbFloat 11s ease-in-out infinite alternate;
+}
+
+.brand-panel-orb-two {
+    width: 220px;
+    height: 220px;
+    background: rgba(34, 211, 238, 0.25);
+    bottom: -70px;
+    left: -50px;
+    animation: orbFloat 13s ease-in-out infinite alternate-reverse;
+}
+
+.brand-panel-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.16) 1px,
+        transparent 1px
+    );
+    background-size: 24px 24px;
+    pointer-events: none;
+}
+
+.brand-panel-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    padding: 56px 48px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.brand-panel-logo {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
 }
 
-.report-card-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    border-radius: 12px;
+.brand-panel-logo-icon {
+    width: 52px;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 900;
 }
 
-.report-card-icon svg {
-    font-size: 25px;
+.brand-panel-logo-name {
+    color: #ffffff !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px !important;
+    line-height: 1 !important;
 }
 
-.report-card-title {
-    color: #94a3b8 !important;
+.brand-panel-logo-sub {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 4px !important;
+    margin-top: 4px !important;
+}
+
+.brand-panel-headline {
+    color: #ffffff !important;
+    font-size: 46px !important;
+    font-weight: 900 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -1px !important;
+}
+
+.brand-panel-headline span {
+    background: linear-gradient(90deg, #67e8f9, #4ade80);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.brand-panel-sub {
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+    max-width: 380px;
+}
+
+/* ---------- Features ---------- */
+
+.brand-features {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 6px;
+}
+
+.brand-feature {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    animation: fieldIn 0.55s ease both;
+}
+
+.brand-feature:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+.brand-feature:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.brand-feature:nth-child(3) {
+    animation-delay: 0.55s;
+}
+
+.brand-feature-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+.brand-feature-icon svg {
+    font-size: 22px;
+}
+
+.brand-feature-title {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+}
+
+.brand-feature-text {
+    color: rgba(255, 255, 255, 0.72) !important;
+    font-size: 13px !important;
+    margin-top: 2px !important;
+    line-height: 1.5 !important;
+}
+
+/* ---------- Floating mini stat card ---------- */
+
+.mini-stat-card {
+    background: rgba(11, 13, 18, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 18px 20px 14px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+.mini-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mini-stat-label {
+    color: rgba(255, 255, 255, 0.72) !important;
     font-size: 12px !important;
     font-weight: 600 !important;
 }
 
-.report-card-value {
-    color: #ffffff !important;
-    font-size: 22px !important;
-    font-weight: 800 !important;
-    margin-top: 5px !important;
-}
-
-/* Card accents */
-
-.report-card.purple .report-card-icon {
-    background: rgba(139, 92, 246, 0.14);
-    color: #8b5cf6;
-}
-
-.report-card.green .report-card-icon {
-    background: rgba(34, 197, 94, 0.12);
-    color: #22c55e;
-}
-
-.report-card.orange .report-card-icon {
-    background: rgba(245, 158, 11, 0.12);
-    color: #f59e0b;
-}
-
-.report-card.cyan .report-card-icon {
-    background: rgba(6, 182, 212, 0.12);
-    color: #06b6d4;
-}
-
-.report-card.blue .report-card-icon {
-    background: rgba(59, 130, 246, 0.12);
-    color: #3b82f6;
-}
-
-.report-card.red .report-card-icon {
-    background: rgba(239, 68, 68, 0.12);
-    color: #ef4444;
-}
-
-/* Reports cards */
-
-.reports-card {
-    padding: 24px !important;
-    margin-bottom: 20px;
-    border-radius: 18px !important;
-    background: #0e1118 !important;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.reports-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
-}
-
-.reports-card-header > svg {
-    color: #8b5cf6;
-    font-size: 28px;
-}
-
-.reports-card-title {
-    color: #ffffff !important;
-    font-size: 20px !important;
+.mini-stat-badge {
+    color: #4ade80 !important;
+    background: rgba(34, 197, 94, 0.16) !important;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    font-size: 11px !important;
     font-weight: 700 !important;
+    padding: 2px 8px !important;
+    border-radius: 999px !important;
 }
 
-.reports-card-subtitle {
-    color: #94a3b8 !important;
-    font-size: 13px !important;
+.mini-stat-value {
+    color: #ffffff !important;
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    margin-top: 6px !important;
+    letter-spacing: -0.5px !important;
+}
+
+.mini-stat-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 56px;
+    margin-top: 12px;
+}
+
+.mini-stat-bar {
+    flex: 1;
+    border-radius: 6px 6px 3px 3px;
+    background: linear-gradient(180deg, #22d3ee, #8b5cf6);
+    transform-origin: bottom;
+    animation: barGrow 0.7s ease both;
+}
+
+/* =========================================
+   RIGHT — FORM SIDE
+========================================= */
+
+.register-form-side {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 28px;
+    position: relative;
+    z-index: 2;
+    box-sizing: border-box;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    border-radius: 22px !important;
+    background: rgba(14, 17, 24, 0.96) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45) !important;
+    position: relative;
+    animation: cardUp 0.6s ease both;
+}
+
+/* ---------- Brand ---------- */
+
+.register-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.register-brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 900;
+    animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+.register-brand-name {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px !important;
+    line-height: 1 !important;
+}
+
+.register-brand-subtitle {
+    color: #8b5cf6 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 4px !important;
     margin-top: 4px !important;
 }
 
-.reports-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
+/* ---------- Heading ---------- */
+
+.register-heading {
+    margin-bottom: 22px;
 }
 
-.reports-table {
-    min-width: 700px;
+.register-title {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #c4b5fd,
+        #67e8f9,
+        #ffffff
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    animation: titleShift 5s linear infinite;
 }
 
-.reports-table-row {
-    display: grid;
-    grid-template-columns: 1.5fr 1.5fr 1fr 1fr;
+.register-description {
+    color: #6f7785 !important;
+    font-size: 13px !important;
+    margin-top: 7px !important;
+    line-height: 1.6 !important;
+}
+
+/* ---------- Alert ---------- */
+
+.register-alert {
+    margin-bottom: 18px;
+    border-radius: 10px !important;
+    animation: alertIn 0.35s ease both;
+}
+
+/* ---------- Form ---------- */
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field-anim {
+    opacity: 0;
+    animation: fieldIn 0.5s ease both;
+}
+
+/* ---------- Inputs ---------- */
+
+.register-input .MuiOutlinedInput-root {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 11px;
+    transition: box-shadow 0.2s ease !important;
+}
+
+.register-input .MuiInputLabel-root {
+    color: #6f7785 !important;
+}
+
+.register-input .MuiInputLabel-root.Mui-focused {
+    color: #8b5cf6 !important;
+}
+
+.register-input .MuiOutlinedInput-notchedOutline {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+.register-input
+    .MuiOutlinedInput-root:hover
+    .MuiOutlinedInput-notchedOutline {
+    border-color: rgba(139, 92, 246, 0.45) !important;
+}
+
+.register-input
+    .MuiOutlinedInput-root.Mui-focused
+    .MuiOutlinedInput-notchedOutline {
+    border-color: #8b5cf6 !important;
+    border-width: 1px !important;
+}
+
+.register-input .MuiOutlinedInput-root.Mui-focused {
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18) !important;
+}
+
+.register-input .MuiFormHelperText-root {
+    color: #6f7785 !important;
+}
+
+.password-eye {
+    color: #6f7785 !important;
+}
+
+.password-eye:hover {
+    color: #a78bfa !important;
+    background: transparent !important;
+}
+
+/* ---------- Shop type chips ---------- */
+
+.shop-type-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 4px 0 2px;
+}
+
+.shop-chip {
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #a1a1aa !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    border-radius: 999px !important;
+    text-transform: none !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 5px 12px !important;
+    min-width: 0 !important;
+    transition: all 0.2s ease !important;
+    animation: chipPop 0.4s ease both;
+}
+
+.shop-chip:nth-child(1) { animation-delay: 0.05s; }
+.shop-chip:nth-child(2) { animation-delay: 0.1s; }
+.shop-chip:nth-child(3) { animation-delay: 0.15s; }
+.shop-chip:nth-child(4) { animation-delay: 0.2s; }
+.shop-chip:nth-child(5) { animation-delay: 0.25s; }
+.shop-chip:nth-child(6) { animation-delay: 0.3s; }
+
+.shop-chip:hover {
+    border-color: rgba(139, 92, 246, 0.6) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+.shop-chip.active {
+    background: linear-gradient(135deg, #8b5cf6, #06b6d4) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35) !important;
+}
+
+/* ---------- Password strength ---------- */
+
+.password-strength {
+    display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 16px 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 10px;
+    margin-top: 8px;
+    margin-bottom: 2px;
 }
 
-.reports-table-head {
-    color: #94a3b8;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
+.strength-bar-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
 }
 
-.reports-table-row .MuiTypography-root {
-    color: #cbd5e1;
+.strength-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease, background 0.4s ease;
 }
 
-.report-invoice {
+.strength-bar-fill.weak {
+    background: #ef4444;
+}
+
+.strength-bar-fill.good {
+    background: #f59e0b;
+}
+
+.strength-bar-fill.strong {
+    background: #22c55e;
+}
+
+.strength-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    color: #6f7785 !important;
+    min-width: 118px;
+    text-align: right;
+}
+
+.strength-label.weak {
+    color: #f87171 !important;
+}
+
+.strength-label.good {
+    color: #fbbf24 !important;
+}
+
+.strength-label.strong {
+    color: #4ade80 !important;
+}
+
+/* ---------- Button ---------- */
+
+.register-button {
+    height: 50px !important;
+    margin-top: 12px !important;
+    border-radius: 11px !important;
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #06b6d4
+    ) !important;
     color: #ffffff !important;
+    font-size: 14px !important;
     font-weight: 700 !important;
+    text-transform: none !important;
+    box-shadow: 0 10px 28px rgba(124, 58, 237, 0.3) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    position: relative;
+    overflow: hidden;
 }
 
-.report-amount {
-    color: #22c55e !important;
-    font-weight: 700 !important;
+.register-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
 }
 
-.report-product {
-    color: #ffffff !important;
-    font-weight: 700 !important;
+.register-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgba(124, 58, 237, 0.42) !important;
 }
 
-.stock-danger {
-    color: #ef4444 !important;
-    font-weight: 700 !important;
+.register-button:hover:not(:disabled)::after {
+    left: 130%;
 }
 
-.low-stock-status {
-    color: #f59e0b !important;
-    font-weight: 700 !important;
+.register-button:active:not(:disabled) {
+    transform: scale(0.97);
 }
 
-.reports-empty {
-    min-height: 180px;
+.register-button:disabled {
+    opacity: 0.6;
+}
+
+/* ---------- Login / footer ---------- */
+
+.register-login {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #94a3b8;
+    gap: 5px;
+    margin-top: 24px;
 }
 
-.reports-loading {
-    min-height: 70vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.register-login > p {
+    color: #6f7785 !important;
+    font-size: 12px !important;
 }
+
+.register-login-button {
+    color: #a78bfa !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    min-width: auto !important;
+    padding: 3px 6px !important;
+}
+
+.register-login-button:hover {
+    background: rgba(139, 92, 246, 0.08) !important;
+}
+
+.register-footer {
+    text-align: center;
+    color: #4f5663 !important;
+    font-size: 10px !important;
+    margin-top: 24px !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* =========================================
+   KEYFRAMES
+========================================= */
+
+@keyframes orbFloat {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        transform: translate(24px, -28px) scale(1.08);
+    }
+}
+
+@keyframes panelSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-32px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes cardUp {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fieldIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes alertIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes titleShift {
+    to {
+        background-position: 200% center;
+    }
+}
+
+@keyframes glowPulse {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.45);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+    }
+}
+
+@keyframes barGrow {
+    from {
+        transform: scaleY(0.15);
+        opacity: 0;
+    }
+    to {
+        transform: scaleY(1);
+        opacity: 1;
+    }
+}
+
+@keyframes cardFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes chipPop {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================================
+   RESPONSIVE — mobile: compact top banner
+========================================= */
 
 @media (max-width: 900px) {
-    .reports-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .register-page {
+        flex-direction: column;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .register-brand-panel {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        animation: none;
+    }
+
+    .brand-panel-inner {
+        padding: 28px 24px 26px;
+        gap: 12px;
+    }
+
+    .brand-panel-headline {
+        font-size: 27px !important;
+    }
+
+    .brand-panel-sub {
+        font-size: 13px !important;
+    }
+
+    .brand-features,
+    .mini-stat-card {
+        display: none;
+    }
+
+    .register-form-side {
+        padding: 28px 16px 36px;
     }
 }
 
 @media (max-width: 600px) {
-    .reports-title {
-        font-size: 27px !important;
+    .register-card {
+        padding: 30px 22px;
+        border-radius: 18px !important;
     }
 
-    .reports-grid {
-        grid-template-columns: 1fr;
+    .register-title {
+        font-size: 25px !important;
     }
 
-    .reports-card {
-        padding: 16px !important;
+    .brand-panel-headline {
+        font-size: 24px !important;
+    }
+
+    .strength-label {
+        min-width: 96px;
     }
 }

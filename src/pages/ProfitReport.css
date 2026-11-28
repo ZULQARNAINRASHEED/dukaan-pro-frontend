@@ -1,0 +1,156 @@
+/* Dukaan Pro — Profit Report — same dark theme as Dashboard */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.profit-page {
+  min-height: 100vh;
+  padding: 32px 0 60px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.18), transparent 30%),
+    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.12), transparent 26%),
+    #0b0d12;
+  color: #fff;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.page-eyebrow {
+  color: #a78bfa !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px !important;
+}
+.page-title {
+  color: #fff !important;
+  font-size: 38px !important;
+  font-weight: 800 !important;
+  margin-top: 6px !important;
+}
+.page-description { color: #94a3b8 !important; margin-top: 6px !important; font-size: 14px !important; }
+
+.btn-primary {
+  min-height: 44px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4) !important;
+}
+.btn-primary:hover { filter: brightness(1.12); }
+
+.stat-card, .filter-card, .list-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015)), #14171f !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 20px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.28) !important;
+}
+.stat-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+.stat-card:hover { transform: translateY(-4px); border-color: rgba(139,92,246,0.4) !important; }
+.profit-card { border-color: rgba(34,197,94,0.25) !important; }
+.stat-title { color: #94a3b8 !important; font-size: 13px !important; font-weight: 600 !important; }
+.stat-value { color: #fff !important; font-size: 26px !important; font-weight: 800 !important; margin-top: 4px !important; }
+.stat-value.cyan { color: #06b6d4 !important; }
+.stat-value.green { color: #22c55e !important; }
+.stat-value.red { color: #ef4444 !important; }
+.stat-subtitle {
+  color: #22c55e !important;
+  font-size: 12px !important;
+  margin-top: 8px !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.card-title { color: #fff !important; font-size: 17px !important; font-weight: 700 !important; }
+.card-subtitle { color: #7c8594 !important; font-size: 12px !important; margin-top: 4px !important; }
+.card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.dark-divider { border-color: rgba(255,255,255,0.07) !important; margin: 20px 0 !important; }
+
+.form-field .MuiInputBase-root {
+  color: #f8fafc;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+}
+.form-field .MuiOutlinedInput-notchedOutline { border-color: rgba(255,255,255,0.12) !important; }
+.form-field .MuiInputLabel-root { color: #94a3b8; }
+.form-field input { color: #f8fafc; }
+.form-field input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+.filter-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-radius: 14px !important;
+}
+
+.profit-table-wrap { overflow-x: auto; margin-top: 16px; }
+.profit-table-inner { min-width: 560px; }
+.profit-head, .profit-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  align-items: center;
+}
+.profit-head {
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.profit-row {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  color: #f8fafc;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+.profit-row:hover { background: rgba(139,92,246,0.06); }
+.profit-row:last-child { border-bottom: none; }
+.profit-date { font-weight: 600; }
+.profit-amount { font-weight: 800; }
+.profit-amount.green { color: #22c55e; }
+.profit-amount.red { color: #ef4444; }
+
+.top-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 12px;
+}
+.top-rank {
+  color: #f59e0b;
+  font-weight: 800;
+  font-size: 13px;
+  min-width: 28px;
+}
+.top-name { color: #fff !important; font-size: 14px !important; font-weight: 700 !important; }
+.top-qty { color: #64748b !important; font-size: 12px !important; margin-top: 2px !important; }
+.top-profit { color: #22c55e !important; font-size: 13px !important; font-weight: 800 !important; white-space: nowrap; }
+
+.page-loading {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0b0d12;
+}
+.empty-text { color: #7c8594 !important; font-size: 13px !important; padding: 24px 4px; text-align: center; }
+
+@media (max-width: 700px) {
+  .profit-page { padding: 20px 0 40px; }
+  .page-title { font-size: 30px !important; }
+}

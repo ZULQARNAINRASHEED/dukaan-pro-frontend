@@ -1,0 +1,125 @@
+/* Dukaan Pro — Expenses — same dark theme as Dashboard */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.expenses-page {
+  min-height: 100vh;
+  padding: 32px 0 60px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.18), transparent 30%),
+    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.12), transparent 26%),
+    #0b0d12;
+  color: #fff;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.page-eyebrow {
+  color: #a78bfa !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px !important;
+}
+.page-title {
+  color: #fff !important;
+  font-size: 38px !important;
+  font-weight: 800 !important;
+  margin-top: 6px !important;
+}
+.page-description { color: #94a3b8 !important; margin-top: 6px !important; font-size: 14px !important; }
+
+.btn-primary {
+  min-height: 44px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4) !important;
+}
+.btn-primary:hover { filter: brightness(1.12); }
+.btn-danger-text {
+  color: #f87171 !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+  min-width: 0 !important;
+}
+
+.stat-card, .form-card, .filter-card, .list-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015)), #14171f !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 20px !important;
+  padding: 20px 24px !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.28) !important;
+}
+.stat-title { color: #94a3b8 !important; font-size: 13px !important; font-weight: 600 !important; }
+.stat-value { color: #fff !important; font-size: 26px !important; font-weight: 800 !important; margin-top: 4px !important; }
+.stat-value.red { color: #ef4444 !important; }
+.card-title { color: #fff !important; font-size: 17px !important; font-weight: 700 !important; }
+
+.form-field .MuiInputBase-root {
+  color: #f8fafc;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+}
+.form-field .MuiOutlinedInput-notchedOutline { border-color: rgba(255,255,255,0.12) !important; }
+.form-field .MuiInputLabel-root { color: #94a3b8; }
+.form-field .MuiSvgIcon-root { color: #a78bfa; }
+.form-field input { color: #f8fafc; }
+.form-field input::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+
+.filter-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-radius: 14px !important;
+}
+.expense-list { margin-top: 16px; }
+.expense-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.2s ease;
+}
+.expense-row:hover { background: rgba(255,255,255,0.03); border-radius: 10px; }
+.expense-row:last-child { border-bottom: none; }
+.expense-title { color: #fff !important; font-size: 14px !important; font-weight: 700 !important; }
+.expense-meta { color: #64748b !important; font-size: 12px !important; margin-top: 2px !important; }
+.expense-amount { color: #f87171 !important; font-size: 14px !important; font-weight: 800 !important; white-space: nowrap; }
+.category-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.category-chip.purple { color: #a78bfa; background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.25); }
+.category-chip.amber { color: #f59e0b; background: rgba(245,158,11,0.11); border: 1px solid rgba(245,158,11,0.25); }
+.category-chip.cyan { color: #06b6d4; background: rgba(6,182,212,0.11); border: 1px solid rgba(6,182,212,0.25); }
+.category-chip.green { color: #22c55e; background: rgba(34,197,94,0.11); border: 1px solid rgba(34,197,94,0.25); }
+.category-chip.grey { color: #94a3b8; background: rgba(148,163,184,0.11); border: 1px solid rgba(148,163,184,0.25); }
+
+.page-loading {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0b0d12;
+}
+.empty-text { color: #7c8594 !important; font-size: 13px !important; padding: 24px 4px; text-align: center; }
+
+@media (max-width: 700px) {
+  .expenses-page { padding: 20px 0 40px; }
+  .page-title { font-size: 30px !important; }
+  .expense-row { flex-wrap: wrap; }
+}

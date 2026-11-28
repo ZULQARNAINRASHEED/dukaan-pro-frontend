@@ -1,4 +1,3 @@
-
 import {
     BrowserRouter,
     Navigate,
@@ -29,6 +28,11 @@ import PurchaseDetails from "./pages/PurchaseDetails";
 import Stock from "./pages/Stock";
 import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
+
+import Customers from "./pages/Customers";
+import Suppliers from "./pages/Suppliers";
+import Expenses from "./pages/Expenses";
+import ProfitReport from "./pages/ProfitReport";
 
 
 function App() {
@@ -208,6 +212,62 @@ function App() {
                         element={
                             <Layout>
                                 <Reports />
+                            </Layout>
+                        }
+                    />
+
+
+                    {/* =========================
+                        CUSTOMERS (Udhar Khata)
+                    ========================= */}
+
+                    <Route
+                        path="/customers"
+                        element={
+                            <Layout>
+                                <Customers />
+                            </Layout>
+                        }
+                    />
+
+
+                    {/* =========================
+                        SUPPLIERS
+                    ========================= */}
+
+                    <Route
+                        path="/suppliers"
+                        element={
+                            <Layout>
+                                <Suppliers />
+                            </Layout>
+                        }
+                    />
+
+
+                    {/* =========================
+                        EXPENSES
+                    ========================= */}
+
+                    <Route
+                        path="/expenses"
+                        element={
+                            <Layout>
+                                <Expenses />
+                            </Layout>
+                        }
+                    />
+
+
+                    {/* =========================
+                        PROFIT REPORT
+                    ========================= */}
+
+                    <Route
+                        path="/reports/profit"
+                        element={
+                            <Layout>
+                                <ProfitReport />
                             </Layout>
                         }
                     />

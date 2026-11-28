@@ -1,0 +1,121 @@
+/* Dukaan Pro — Suppliers — same dark theme as Dashboard */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.suppliers-page {
+  min-height: 100vh;
+  padding: 32px 0 60px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(124, 58, 237, 0.18), transparent 30%),
+    radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.12), transparent 26%),
+    #0b0d12;
+  color: #fff;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.page-eyebrow {
+  color: #a78bfa !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px !important;
+}
+.page-title {
+  color: #fff !important;
+  font-size: 38px !important;
+  font-weight: 800 !important;
+  margin-top: 6px !important;
+}
+.page-description { color: #94a3b8 !important; margin-top: 6px !important; font-size: 14px !important; }
+
+.btn-primary {
+  min-height: 44px !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4) !important;
+}
+.btn-primary:hover { filter: brightness(1.12); }
+.btn-ghost {
+  color: #cbd5e1 !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+.btn-danger-text {
+  color: #f87171 !important;
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+
+.form-card, .list-card, .supplier-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015)), #14171f !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 20px !important;
+  padding: 24px !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.28) !important;
+}
+.card-title { color: #fff !important; font-size: 17px !important; font-weight: 700 !important; }
+
+.form-field .MuiInputBase-root {
+  color: #f8fafc;
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px;
+}
+.form-field .MuiOutlinedInput-notchedOutline { border-color: rgba(255,255,255,0.12) !important; }
+.form-field .MuiInputLabel-root { color: #94a3b8; }
+.form-field input { color: #f8fafc; }
+
+.search-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #14171f !important;
+  border: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 14px !important;
+  padding: 6px 16px !important;
+}
+.search-icon { color: #94a3b8; }
+.search-input input { color: #f8fafc; }
+.search-input input::placeholder { color: #64748b; }
+
+.supplier-card { transition: transform 0.25s ease, border-color 0.25s ease; }
+.supplier-card:hover { transform: translateY(-4px); border-color: rgba(139,92,246,0.4) !important; }
+.supplier-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.supplier-avatar {
+  background: rgba(6,182,212,0.15) !important;
+  color: #06b6d4 !important;
+  font-weight: 700 !important;
+}
+.supplier-name { color: #fff !important; font-size: 15px !important; font-weight: 700 !important; }
+.supplier-company { color: #a78bfa !important; font-size: 12px !important; font-weight: 600 !important; margin-top: 2px !important; }
+.supplier-meta { color: #94a3b8 !important; font-size: 13px !important; margin-top: 4px !important; }
+.supplier-meta.dim { color: #64748b !important; }
+.supplier-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.page-loading {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0b0d12;
+}
+.empty-text { color: #7c8594 !important; font-size: 13px !important; padding: 24px 4px; text-align: center; }
+
+@media (max-width: 700px) {
+  .suppliers-page { padding: 20px 0 40px; }
+  .page-title { font-size: 30px !important; }
+}

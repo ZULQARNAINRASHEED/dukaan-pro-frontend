@@ -111,7 +111,6 @@
     grid-template-columns:
         minmax(220px, 2fr)
         minmax(180px, 1fr)
-        minmax(180px, 1fr)
         100px;
 
     gap: 14px;
@@ -832,5 +831,141 @@
 
     .product-info strong {
         font-size: 14px;
+    }
+}
+
+/* =========================================
+   CATEGORY CHIPS
+   (animated pills replacing the dropdown)
+   ========================================= */
+
+.category-chips-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #27272a;
+}
+
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid #2f2f35;
+    background: #18181b;
+    color: #e4e4e7;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease;
+    /* "backwards" so the hover lift still works after the pop-in ends */
+    animation: chipPopIn 0.35s ease backwards;
+}
+
+.category-chip:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.7);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+}
+
+.category-chip:active {
+    transform: scale(0.94);
+}
+
+.category-chip.active {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    border-color: #8b5cf6;
+    color: #ffffff;
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.3),
+        0 8px 25px rgba(124, 58, 237, 0.45);
+}
+
+.category-chip .chip-icon {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.category-chip .chip-label {
+    white-space: nowrap;
+}
+
+.category-chip .chip-count {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #d4d4d8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.category-chip.active .chip-count {
+    background: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+@keyframes chipPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8) translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* =========================================
+   GRID + CARD RE-ENTRY ANIMATION
+   The grid re-mounts when its key changes
+   (category / search / stock filter), so the
+   cards fade and slide in again on every
+   filter change.
+   ========================================= */
+
+.products-grid.grid-animated {
+    animation: gridFadeSlideIn 0.3s ease backwards;
+}
+
+@keyframes gridFadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card.card-enter {
+    animation: cardEnter 0.35s ease backwards;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }
