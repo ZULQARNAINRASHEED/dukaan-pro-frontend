@@ -1,0 +1,422 @@
+/* ================================
+   DUKAAN PRO - SALE DETAILS
+   Purple + Black Theme
+================================ */
+
+.sale-details-page {
+    min-height: 100vh;
+    padding: 40px 0 60px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(139, 92, 246, 0.12),
+            transparent 35%
+        ),
+        #080808;
+    color: #ffffff;
+}
+
+
+/* ================================
+   LOADING
+================================ */
+
+.sale-details-loading {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #080808;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.sale-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.sale-details-eyebrow {
+    color: #a78bfa !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 6px !important;
+}
+
+.sale-details-title {
+    color: #ffffff !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+}
+
+.sale-details-subtitle {
+    color: #a1a1aa !important;
+    margin-top: 7px !important;
+    font-size: 14px !important;
+}
+
+
+/* ================================
+   HEADER BUTTONS
+================================ */
+
+.back-sale-btn {
+    border-color: #3f3f46 !important;
+    color: #d4d4d8 !important;
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+}
+
+.back-sale-btn:hover {
+    border-color: #8b5cf6 !important;
+    background: rgba(139, 92, 246, 0.08) !important;
+}
+
+.edit-sale-btn {
+    background: #8b5cf6 !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+    box-shadow: none !important;
+}
+
+.edit-sale-btn:hover {
+    background: #7c3aed !important;
+}
+
+.delete-sale-btn {
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+}
+
+
+/* ================================
+   MAIN CARDS
+================================ */
+
+.sale-details-card {
+    background: #111111 !important;
+    border: 1px solid #262626 !important;
+    border-radius: 16px !important;
+    padding: 28px !important;
+    margin-bottom: 20px !important;
+    color: #ffffff !important;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25) !important;
+}
+
+
+/* ================================
+   INVOICE HEADER
+================================ */
+
+.sale-info-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.sale-receipt-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    color: #a78bfa;
+
+    background: rgba(139, 92, 246, 0.12);
+
+    border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.sale-receipt-icon svg {
+    font-size: 27px;
+}
+
+.invoice-title {
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.sale-date {
+    color: #71717a !important;
+    font-size: 13px !important;
+    margin-top: 4px !important;
+}
+
+
+/* ================================
+   CUSTOMER INFORMATION
+================================ */
+
+.customer-info {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.info-label {
+    color: #71717a !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 6px !important;
+}
+
+.info-value {
+    color: #f4f4f5 !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+
+/* ================================
+   SECTION TITLES
+================================ */
+
+.section-title {
+    color: #ffffff !important;
+    font-size: 19px !important;
+    font-weight: 750 !important;
+}
+
+.section-subtitle {
+    color: #71717a !important;
+    font-size: 13px !important;
+    margin-top: 5px !important;
+}
+
+
+/* ================================
+   SALE ITEMS
+================================ */
+
+.sale-items {
+    margin-top: 25px;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.sale-item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 15px;
+
+    padding: 17px 18px;
+
+    border-bottom: 1px solid #242424;
+
+    color: #d4d4d8;
+}
+
+.sale-item-row:last-child {
+    border-bottom: none;
+}
+
+.sale-item-head {
+    background: #181818;
+    color: #a1a1aa !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.item-product {
+    color: #ffffff !important;
+    font-weight: 650 !important;
+}
+
+.item-total {
+    color: #a78bfa !important;
+    font-weight: 750 !important;
+}
+
+
+/* ================================
+   PAYMENT
+================================ */
+
+.payment-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    color: #a1a1aa;
+}
+
+.payment-total {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 750 !important;
+}
+
+.payment-paid {
+    color: #22c55e !important;
+    font-size: 18px !important;
+    font-weight: 750 !important;
+}
+
+.payment-pending {
+    color: #f59e0b !important;
+    font-size: 18px !important;
+    font-weight: 750 !important;
+}
+
+
+/* ================================
+   BOTTOM ACTIONS
+================================ */
+
+.sale-bottom-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.sale-bottom-actions .MuiButton-outlined {
+    border-color: #3f3f46 !important;
+    color: #d4d4d8 !important;
+    border-radius: 10px !important;
+}
+
+.sale-bottom-actions .MuiButton-outlined:hover {
+    border-color: #8b5cf6 !important;
+    background: rgba(139, 92, 246, 0.08) !important;
+}
+
+
+/* ================================
+   MUI DIVIDER
+================================ */
+
+.sale-details-card .MuiDivider-root {
+    border-color: #27272a !important;
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+
+    .sale-details-page {
+        padding: 25px 0 40px;
+    }
+
+    .sale-details-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sale-details-title {
+        font-size: 27px !important;
+    }
+
+    .sale-details-header > .MuiStack-root {
+        width: 100%;
+    }
+
+    .sale-details-header .MuiButton-root {
+        flex: 1;
+    }
+
+    .sale-details-card {
+        padding: 20px !important;
+        border-radius: 14px !important;
+    }
+
+    .customer-info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .sale-item-row {
+        grid-template-columns: 1.5fr 0.8fr 1fr 1fr;
+        padding: 14px 10px;
+        font-size: 13px;
+        gap: 8px;
+    }
+
+    .sale-item-head {
+        font-size: 10px;
+    }
+
+    .sale-bottom-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sale-bottom-actions > .MuiButton {
+        width: 100%;
+    }
+
+    .sale-bottom-actions > div {
+        width: 100%;
+    }
+
+    .sale-bottom-actions > div .MuiButton {
+        flex: 1;
+    }
+}
+
+
+/* ================================
+   SMALL MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+    .sale-details-title {
+        font-size: 24px !important;
+    }
+
+    .sale-details-card {
+        padding: 16px !important;
+    }
+
+    .sale-info-header {
+        gap: 12px;
+    }
+
+    .sale-receipt-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .invoice-title {
+        font-size: 16px !important;
+    }
+
+    .sale-item-row {
+        grid-template-columns: 1.4fr 0.7fr 0.9fr 1fr;
+        font-size: 11px;
+    }
+
+    .payment-row {
+        font-size: 13px;
+    }
+
+    .payment-total,
+    .payment-paid,
+    .payment-pending {
+        font-size: 16px !important;
+    }
+}

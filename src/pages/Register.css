@@ -1,0 +1,227 @@
+.register-page {
+    min-height: 100vh;
+    width: 100%;
+    background: #0b0d12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 30px 20px;
+    box-sizing: border-box;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 42px;
+    border-radius: 22px !important;
+    background: rgba(14, 17, 24, 0.96) !important;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45) !important;
+    position: relative;
+    z-index: 2;
+}
+
+.register-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.register-brand-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #06b6d4
+    );
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.register-brand-name {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    letter-spacing: 3px !important;
+    line-height: 1 !important;
+}
+
+.register-brand-subtitle {
+    color: #8b5cf6 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 4px !important;
+    margin-top: 4px !important;
+}
+
+.register-heading {
+    margin-bottom: 24px;
+}
+
+.register-title {
+    color: #ffffff !important;
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+}
+
+.register-description {
+    color: #6f7785 !important;
+    font-size: 13px !important;
+    margin-top: 7px !important;
+    line-height: 1.6 !important;
+}
+
+.register-alert {
+    margin-bottom: 18px;
+    border-radius: 10px !important;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.register-input .MuiOutlinedInput-root {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.025);
+    border-radius: 11px;
+}
+
+.register-input .MuiInputLabel-root {
+    color: #6f7785 !important;
+}
+
+.register-input .MuiInputLabel-root.Mui-focused {
+    color: #8b5cf6 !important;
+}
+
+.register-input .MuiOutlinedInput-notchedOutline {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+.register-input
+    .MuiOutlinedInput-root:hover
+    .MuiOutlinedInput-notchedOutline {
+    border-color: rgba(139, 92, 246, 0.45) !important;
+}
+
+.register-input
+    .MuiOutlinedInput-root.Mui-focused
+    .MuiOutlinedInput-notchedOutline {
+    border-color: #8b5cf6 !important;
+    border-width: 1px !important;
+}
+
+.register-input .MuiFormHelperText-root {
+    color: #6f7785 !important;
+}
+
+.register-button {
+    height: 50px !important;
+    margin-top: 12px !important;
+    border-radius: 11px !important;
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #06b6d4
+    ) !important;
+    color: #ffffff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    box-shadow: none !important;
+    transition: 0.2s ease !important;
+}
+
+.register-button:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.register-button:disabled {
+    opacity: 0.6;
+}
+
+.register-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 24px;
+}
+
+.register-login > p {
+    color: #6f7785 !important;
+    font-size: 12px !important;
+}
+
+.register-login-button {
+    color: #a78bfa !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    min-width: auto !important;
+    padding: 3px 6px !important;
+}
+
+.register-login-button:hover {
+    background: rgba(139, 92, 246, 0.08) !important;
+}
+
+.register-footer {
+    text-align: center;
+    color: #4f5663 !important;
+    font-size: 10px !important;
+    margin-top: 24px !important;
+    letter-spacing: 0.5px !important;
+}
+
+.register-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+}
+
+.register-glow-one {
+    width: 300px;
+    height: 300px;
+    background: rgba(139, 92, 246, 0.08);
+    top: -100px;
+    left: -100px;
+}
+
+.register-glow-two {
+    width: 300px;
+    height: 300px;
+    background: rgba(6, 182, 212, 0.06);
+    bottom: -120px;
+    right: -100px;
+}
+
+@media (max-width: 600px) {
+    .register-page {
+        padding: 20px 15px;
+    }
+
+    .register-card {
+        padding: 30px 22px;
+        border-radius: 18px !important;
+    }
+
+    .register-title {
+        font-size: 25px !important;
+    }
+}

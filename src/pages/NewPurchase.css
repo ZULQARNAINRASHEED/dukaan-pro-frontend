@@ -1,0 +1,218 @@
+.new-purchase-page {
+    min-height: 100vh;
+    padding: 30px 0 50px;
+}
+
+.new-purchase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.new-purchase-eyebrow {
+    color: #8b5cf6 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+}
+
+.new-purchase-title {
+    color: #ffffff !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    margin-top: 5px !important;
+}
+
+.new-purchase-description {
+    color: #94a3b8 !important;
+    margin-top: 5px !important;
+}
+
+.new-purchase-card {
+    padding: 24px;
+    margin-bottom: 20px;
+    border-radius: 18px !important;
+    background: #0e1118 !important;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.new-purchase-section-title {
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.new-purchase-section-subtitle {
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+    margin-top: 4px !important;
+}
+
+.purchase-items-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.purchase-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.purchase-item:last-child {
+    border-bottom: none;
+}
+
+.purchase-item .MuiInputBase-root {
+    color: #ffffff !important;
+}
+
+.purchase-item .MuiInputLabel-root {
+    color: #6f7785 !important;
+}
+
+.purchase-item .MuiOutlinedInput-notchedOutline {
+    border-color: rgba(255, 255, 255, 0.09) !important;
+}
+
+.purchase-item-total {
+    min-width: 100px;
+}
+
+.item-total-label {
+    color: #6f7785 !important;
+    font-size: 11px !important;
+}
+
+.item-total-value {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    margin-top: 4px !important;
+}
+
+.purchase-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-top: 25px;
+}
+
+.purchase-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #cbd5e1;
+}
+
+.summary-total {
+    color: #ffffff !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}
+
+.summary-pending {
+    color: #f59e0b !important;
+    font-weight: 700 !important;
+}
+
+.create-purchase-button {
+    margin-top: 25px !important;
+    height: 50px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #06b6d4
+    ) !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+}
+
+@media (max-width: 800px) {
+    .new-purchase-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .purchase-item {
+        grid-template-columns: 1fr;
+    }
+
+    .purchase-item-total {
+        min-width: auto;
+    }
+
+    .purchase-items-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* =========================
+   FORM FIELDS
+========================= */
+
+.new-purchase-card .MuiInputBase-root {
+    background: #161a23 !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+.new-purchase-card .MuiInputBase-input {
+    color: #ffffff !important;
+}
+
+.new-purchase-card .MuiInputLabel-root {
+    color: #94a3b8 !important;
+}
+
+.new-purchase-card .MuiInputLabel-root.Mui-focused {
+    color: #8b5cf6 !important;
+}
+
+.new-purchase-card .MuiOutlinedInput-notchedOutline {
+    border-color: #303746 !important;
+}
+
+.new-purchase-card
+.MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline {
+    border-color: #64748b !important;
+}
+
+.new-purchase-card
+.MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+    border-color: #8b5cf6 !important;
+    border-width: 2px !important;
+}
+
+/* Select dropdown text */
+.new-purchase-card .MuiSelect-select {
+    color: #ffffff !important;
+}
+
+/* Select arrow */
+.new-purchase-card .MuiSelect-icon {
+    color: #94a3b8 !important;
+}
+
+/* Textarea */
+.new-purchase-card textarea {
+    color: #ffffff !important;
+}
+
+/* Number input arrows */
+.new-purchase-card input[type="number"] {
+    color: #ffffff !important;
+}

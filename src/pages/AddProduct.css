@@ -1,0 +1,212 @@
+.add-product-page {
+    min-height: 100vh;
+    padding: 32px 0 60px;
+    background: #08080c;
+    color: #ffffff;
+}
+
+.add-product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.add-product-eyebrow {
+    color: #a855f7 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+}
+
+.add-product-title {
+    margin-top: 5px !important;
+    color: #ffffff !important;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+}
+
+.add-product-subtitle {
+    margin-top: 6px !important;
+    color: #92929d !important;
+    font-size: 15px !important;
+}
+
+.back-products-btn {
+    color: #c084fc !important;
+    border-color: #6b21a8 !important;
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+}
+
+.back-products-btn:hover {
+    border-color: #a855f7 !important;
+    background: rgba(168, 85, 247, 0.08) !important;
+}
+
+.add-product-card {
+    padding: 30px !important;
+    border-radius: 18px !important;
+    background: #111116 !important;
+    border: 1px solid #252530 !important;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35) !important;
+}
+
+.add-product-card-header {
+    padding-bottom: 22px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #27272f;
+}
+
+.form-card-title {
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.form-card-subtitle {
+    margin-top: 5px !important;
+    color: #858590 !important;
+    font-size: 14px !important;
+}
+
+.add-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* MUI inputs */
+
+.add-product-form .MuiInputLabel-root {
+    color: #888894 !important;
+}
+
+.add-product-form .MuiInputLabel-root.Mui-focused {
+    color: #a855f7 !important;
+}
+
+.add-product-form .MuiOutlinedInput-root {
+    color: #ffffff !important;
+    background: #0b0b10 !important;
+    border-radius: 10px !important;
+}
+
+.add-product-form .MuiOutlinedInput-notchedOutline {
+    border-color: #2d2d38 !important;
+}
+
+.add-product-form
+.MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline {
+    border-color: #6b21a8 !important;
+}
+
+.add-product-form
+.MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+    border-color: #a855f7 !important;
+    border-width: 1px !important;
+}
+
+.add-product-form .MuiInputBase-input {
+    color: #ffffff !important;
+}
+
+.add-product-form .MuiSelect-icon {
+    color: #a855f7 !important;
+}
+
+.add-product-form .MuiInputBase-input::placeholder {
+    color: #666672 !important;
+    opacity: 1;
+}
+
+/* Buttons */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.cancel-product-btn {
+    min-width: 130px !important;
+    padding: 11px 22px !important;
+    color: #aaaab5 !important;
+    border: 1px solid #353540 !important;
+    border-radius: 10px !important;
+}
+
+.cancel-product-btn:hover {
+    background: #19191f !important;
+    border-color: #555562 !important;
+}
+
+.create-product-btn {
+    min-width: 170px !important;
+    padding: 11px 22px !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #a855f7
+    ) !important;
+    box-shadow: 0 8px 25px rgba(168, 85, 247, 0.25) !important;
+}
+
+.create-product-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #6d28d9,
+        #9333ea
+    ) !important;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .add-product-page {
+        padding: 22px 0 40px;
+    }
+
+    .add-product-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .add-product-title {
+        font-size: 27px !important;
+    }
+
+    .back-products-btn {
+        width: 100%;
+    }
+
+    .add-product-card {
+        padding: 20px !important;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-product-btn,
+    .create-product-btn {
+        width: 100%;
+    }
+}

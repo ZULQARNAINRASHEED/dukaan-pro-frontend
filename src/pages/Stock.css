@@ -1,0 +1,162 @@
+.stock-page {
+    min-height: 100vh;
+    padding: 30px 0 50px;
+}
+
+.stock-header {
+    margin-bottom: 30px;
+}
+
+.stock-eyebrow {
+    color: #8b5cf6 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+}
+
+.stock-title {
+    color: #ffffff !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    margin-top: 5px !important;
+}
+
+.stock-description {
+    color: #94a3b8 !important;
+    margin-top: 5px !important;
+}
+
+.stock-table-card {
+    padding: 24px;
+    border-radius: 18px !important;
+    background: #0e1118 !important;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.stock-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.stock-card-header > svg {
+    color: #8b5cf6;
+    font-size: 28px;
+}
+
+.stock-card-title {
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+}
+
+.stock-card-subtitle {
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+    margin-top: 4px !important;
+}
+
+.stock-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.stock-table {
+    min-width: 800px;
+}
+
+.stock-table-row {
+    display: grid;
+    grid-template-columns:
+        2fr
+        1fr
+        1fr
+        1.5fr
+        1.5fr;
+
+    align-items: center;
+    gap: 15px;
+
+    padding: 17px 10px;
+
+    border-bottom: 1px solid
+        rgba(148, 163, 184, 0.15);
+}
+
+.stock-table-head {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.stock-product {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.stock-purchase {
+    color: #22c55e !important;
+    font-weight: 700 !important;
+}
+
+.stock-sale {
+    color: #ef4444 !important;
+    font-weight: 700 !important;
+}
+
+.stock-other {
+    color: #8b5cf6 !important;
+    font-weight: 700 !important;
+}
+
+.stock-quantity {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.stock-reference {
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+}
+
+.stock-date {
+    color: #94a3b8 !important;
+    font-size: 13px !important;
+}
+
+.stock-empty {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    text-align: center;
+}
+
+.stock-empty svg {
+    color: #8b5cf6;
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.stock-loading {
+    min-height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@media (max-width: 700px) {
+
+    .stock-title {
+        font-size: 27px !important;
+    }
+
+    .stock-table-card {
+        padding: 15px;
+    }
+}

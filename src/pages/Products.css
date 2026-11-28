@@ -1,0 +1,836 @@
+/* =========================================
+   PRODUCTS PAGE
+========================================= */
+
+.products-page {
+    min-height: 100vh;
+    padding: 32px;
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(139, 92, 246, 0.12),
+            transparent 35%
+        ),
+        #09090b;
+    color: #ffffff;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.products-eyebrow {
+    color: #a78bfa !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    margin-bottom: 4px !important;
+}
+
+.products-title {
+    color: #ffffff !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.5px !important;
+}
+
+.products-subtitle {
+    color: #a1a1aa !important;
+    font-size: 14px !important;
+    margin-top: 5px !important;
+}
+
+
+/* =========================================
+   ADD PRODUCT BUTTON
+========================================= */
+
+.add-product-btn {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    ) !important;
+
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+
+    border-radius: 10px !important;
+
+    padding: 11px 20px !important;
+
+    box-shadow:
+        0 8px 25px rgba(124, 58, 237, 0.25) !important;
+
+    transition: 0.2s ease !important;
+}
+
+.add-product-btn:hover {
+    background: linear-gradient(
+        135deg,
+        #9f67ff,
+        #7c3aed
+    ) !important;
+
+    transform: translateY(-1px);
+}
+
+
+/* =========================================
+   FILTER CARD
+========================================= */
+
+.products-filter-card {
+    background: #111113 !important;
+
+    border: 1px solid #27272a !important;
+
+    border-radius: 16px !important;
+
+    padding: 20px !important;
+
+    margin-bottom: 22px;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.2) !important;
+}
+
+.products-filter-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(220px, 2fr)
+        minmax(180px, 1fr)
+        minmax(180px, 1fr)
+        100px;
+
+    gap: 14px;
+
+    align-items: center;
+}
+
+
+/* =========================================
+   TEXT FIELD
+========================================= */
+
+.products-filter-card
+.MuiTextField-root
+.MuiInputBase-root,
+
+.products-filter-card
+.MuiFormControl-root
+.MuiInputBase-root {
+    background: #18181b !important;
+
+    color: #ffffff !important;
+
+    border-radius: 10px !important;
+}
+
+.products-filter-card
+.MuiOutlinedInput-notchedOutline {
+    border-color: #2f2f35 !important;
+}
+
+.products-filter-card
+.MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline {
+    border-color: #7c3aed !important;
+}
+
+.products-filter-card
+.MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+    border-color: #8b5cf6 !important;
+    border-width: 1px !important;
+}
+
+.products-filter-card
+.MuiInputLabel-root {
+    color: #a1a1aa !important;
+}
+
+.products-filter-card
+.MuiInputLabel-root.Mui-focused {
+    color: #a78bfa !important;
+}
+
+.products-filter-card
+.MuiInputBase-input {
+    color: #ffffff !important;
+}
+
+.products-filter-card
+.MuiInputBase-input::placeholder {
+    color: #71717a !important;
+    opacity: 1;
+}
+
+.search-icon {
+    color: #8b5cf6 !important;
+    margin-right: 8px;
+}
+
+
+/* =========================================
+   SELECT MENU
+========================================= */
+
+.MuiMenu-paper {
+    background: #18181b !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #2f2f35 !important;
+}
+
+.MuiMenuItem-root {
+    color: #ffffff !important;
+}
+
+.MuiMenuItem-root:hover {
+    background: rgba(
+        139,
+        92,
+        246,
+        0.12
+    ) !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+    background: rgba(
+        139,
+        92,
+        246,
+        0.2
+    ) !important;
+}
+
+
+/* =========================================
+   CLEAR BUTTON
+========================================= */
+
+.clear-filter-btn {
+    height: 52px !important;
+
+    border-color: #7c3aed !important;
+
+    color: #c4b5fd !important;
+
+    border-radius: 10px !important;
+
+    text-transform: none !important;
+
+    font-weight: 600 !important;
+}
+
+.clear-filter-btn:hover {
+    border-color: #a78bfa !important;
+
+    background: rgba(
+        139,
+        92,
+        246,
+        0.1
+    ) !important;
+}
+
+
+/* =========================================
+   RESULT BAR
+========================================= */
+
+.products-result-bar {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-bottom: 16px;
+
+    color: #71717a;
+
+    font-size: 13px;
+}
+
+.products-result-bar strong {
+    color: #c4b5fd;
+}
+
+
+/* =========================================
+   ALERT
+========================================= */
+
+.products-alert {
+    margin-bottom: 20px;
+    border-radius: 10px !important;
+}
+
+
+/* =========================================
+   LOADING
+========================================= */
+
+.products-loading {
+    min-height: 300px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    color: #a1a1aa;
+}
+
+.products-loading
+.MuiCircularProgress-root {
+    color: #8b5cf6 !important;
+}
+
+
+/* =========================================
+   PRODUCTS GRID
+========================================= */
+
+.products-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(260px, 1fr)
+        );
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.product-card {
+    background: linear-gradient(
+        145deg,
+        #151518,
+        #0f0f11
+    ) !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #27272a !important;
+
+    border-radius: 16px !important;
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.18) !important;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(
+        139,
+        92,
+        246,
+        0.6
+    ) !important;
+
+    box-shadow:
+        0 15px 40px
+        rgba(124, 58, 237, 0.12) !important;
+}
+
+.product-card .MuiCardContent-root {
+    padding: 20px !important;
+}
+
+
+/* =========================================
+   CARD TOP
+========================================= */
+
+.product-card-top {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================================
+   PRODUCT ICON
+========================================= */
+
+.product-icon {
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    color: #a78bfa;
+
+    background: rgba(
+        139,
+        92,
+        246,
+        0.12
+    );
+
+    border: 1px solid rgba(
+        139,
+        92,
+        246,
+        0.18
+    );
+}
+
+.product-icon svg {
+    font-size: 25px;
+}
+
+
+/* =========================================
+   STOCK CHIPS
+========================================= */
+
+.stock-chip {
+    background: rgba(
+        34,
+        197,
+        94,
+        0.12
+    ) !important;
+
+    color: #4ade80 !important;
+
+    border: 1px solid rgba(
+        34,
+        197,
+        94,
+        0.2
+    ) !important;
+
+    font-weight: 600 !important;
+}
+
+.stock-chip.low {
+    background: rgba(
+        245,
+        158,
+        11,
+        0.12
+    ) !important;
+
+    color: #fbbf24 !important;
+
+    border-color: rgba(
+        245,
+        158,
+        11,
+        0.2
+    ) !important;
+}
+
+.stock-chip.out {
+    background: rgba(
+        239,
+        68,
+        68,
+        0.12
+    ) !important;
+
+    color: #f87171 !important;
+
+    border-color: rgba(
+        239,
+        68,
+        68,
+        0.2
+    ) !important;
+}
+
+
+/* =========================================
+   CATEGORY
+========================================= */
+
+.product-category {
+    display: inline-block;
+
+    color: #a78bfa !important;
+
+    font-size: 11px !important;
+
+    font-weight: 700 !important;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 6px !important;
+}
+
+
+/* =========================================
+   PRODUCT NAME
+========================================= */
+
+.product-name {
+    color: #ffffff !important;
+
+    font-size: 19px !important;
+
+    font-weight: 700 !important;
+
+    margin-bottom: 5px !important;
+
+    line-height: 1.3 !important;
+}
+
+
+/* =========================================
+   SKU
+========================================= */
+
+.product-sku {
+    color: #71717a !important;
+
+    font-size: 12px !important;
+
+    margin-bottom: 20px !important;
+}
+
+
+/* =========================================
+   PRODUCT INFO
+========================================= */
+
+.product-info {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    padding: 14px 0;
+
+    border-top: 1px solid #27272a;
+
+    border-bottom: 1px solid #27272a;
+}
+
+.product-info > div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.product-info span {
+    color: #71717a;
+
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.5px;
+}
+
+.product-info strong {
+    color: #ffffff;
+
+    font-size: 15px;
+}
+
+
+/* =========================================
+   MINIMUM STOCK
+========================================= */
+
+.minimum-stock-info {
+    color: #71717a;
+
+    font-size: 11px;
+
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.product-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 6px;
+
+    margin-top: 15px;
+}
+
+.product-actions .MuiIconButton-root {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 9px;
+
+    transition: 0.2s ease;
+}
+
+.edit-product-btn {
+    color: #a78bfa !important;
+
+    background: rgba(
+        139,
+        92,
+        246,
+        0.08
+    ) !important;
+}
+
+.edit-product-btn:hover {
+    background: rgba(
+        139,
+        92,
+        246,
+        0.18
+    ) !important;
+}
+
+.delete-product-btn {
+    color: #f87171 !important;
+
+    background: rgba(
+        239,
+        68,
+        68,
+        0.07
+    ) !important;
+}
+
+.delete-product-btn:hover {
+    background: rgba(
+        239,
+        68,
+        68,
+        0.15
+    ) !important;
+}
+
+
+/* =========================================
+   EMPTY PRODUCTS
+========================================= */
+
+.empty-products {
+    min-height: 330px;
+
+    background: #111113 !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #27272a !important;
+
+    border-radius: 16px !important;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    text-align: center;
+
+    padding: 30px !important;
+}
+
+.empty-products > svg {
+    font-size: 55px;
+
+    color: #8b5cf6;
+
+    margin-bottom: 5px;
+}
+
+.empty-title {
+    color: #ffffff !important;
+
+    font-size: 20px !important;
+
+    font-weight: 700 !important;
+}
+
+.empty-text {
+    color: #71717a !important;
+
+    max-width: 400px;
+
+    margin-bottom: 10px !important;
+}
+
+.empty-products
+.MuiButton-contained {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6d28d9
+    ) !important;
+
+    color: #ffffff !important;
+
+    text-transform: none !important;
+
+    font-weight: 600 !important;
+
+    border-radius: 9px !important;
+}
+
+.empty-products
+.MuiButton-outlined {
+    color: #c4b5fd !important;
+
+    border-color: #7c3aed !important;
+
+    text-transform: none !important;
+
+    border-radius: 9px !important;
+}
+
+
+/* =========================================
+   SNACKBAR
+========================================= */
+
+.MuiSnackbarContent-root {
+    background: #18181b !important;
+
+    color: #ffffff !important;
+
+    border: 1px solid #3f3f46 !important;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .products-filter-grid {
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+    .products-filter-grid
+    .MuiTextField-root {
+        grid-column: span 2;
+    }
+
+    .clear-filter-btn {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .products-page {
+        padding: 20px 14px;
+    }
+
+    .products-header {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 16px;
+    }
+
+    .products-title {
+        font-size: 27px !important;
+    }
+
+    .add-product-btn {
+        width: 100%;
+    }
+
+    .products-filter-card {
+        padding: 14px !important;
+    }
+
+    .products-filter-grid {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .products-filter-grid
+    .MuiTextField-root {
+        grid-column: span 1;
+    }
+
+    .products-grid {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+    .products-result-bar {
+        justify-content: flex-start;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .products-page {
+        padding: 16px 10px;
+    }
+
+    .product-card .MuiCardContent-root {
+        padding: 16px !important;
+    }
+
+    .product-name {
+        font-size: 17px !important;
+    }
+
+    .product-info strong {
+        font-size: 14px;
+    }
+}
