@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { useNavigate } from "react-router-dom";
 
@@ -14,11 +14,6 @@ import {
 
 import {
     CheckCircleOutlined,
-    ChevronLeft,
-    ChevronRight,
-    Inventory2Outlined,
-    ReceiptLongOutlined,
-    TrendingUp,
     Visibility,
     VisibilityOff,
 } from "@mui/icons-material";
@@ -26,17 +21,6 @@ import {
 import api from "../api/axios";
 
 import "./Register.css";
-
-/* Real product photos — copy the whole assets/showcase/ folder
-   into frontend/src/assets/ so these imports resolve. */
-import sofaImg from "../assets/showcase/sofa.jpg";
-import tshirtsImg from "../assets/showcase/tshirts.jpg";
-import sneakersImg from "../assets/showcase/sneakers.jpg";
-import headphonesImg from "../assets/showcase/headphones.jpg";
-import watchImg from "../assets/showcase/watch.jpg";
-import groceryImg from "../assets/showcase/grocery.jpg";
-import chairImg from "../assets/showcase/chair.jpg";
-import sunglassesImg from "../assets/showcase/sunglasses.jpg";
 
 const SHOP_TYPES = [
     "General Store",
@@ -47,63 +31,7 @@ const SHOP_TYPES = [
     "Restaurant",
 ];
 
-/* The living shop window — real products, real photos. */
-const PRODUCTS = [
-    {
-        img: sofaImg,
-        name: "Luxury 3-Seater Sofa",
-        category: "Furniture",
-        price: "Rs. 85,000",
-    },
-    {
-        img: tshirtsImg,
-        name: "T-Shirts Pack of 3",
-        category: "Clothing",
-        price: "Rs. 2,499",
-    },
-    {
-        img: sneakersImg,
-        name: "Running Sneakers",
-        category: "Footwear",
-        price: "Rs. 7,999",
-    },
-    {
-        img: headphonesImg,
-        name: "Wireless Headphones",
-        category: "Electronics",
-        price: "Rs. 4,499",
-    },
-    {
-        img: watchImg,
-        name: "Classic Steel Watch",
-        category: "Accessories",
-        price: "Rs. 12,999",
-    },
-    {
-        img: groceryImg,
-        name: "Monthly Grocery Bundle",
-        category: "Grocery",
-        price: "Rs. 3,299",
-    },
-    {
-        img: chairImg,
-        name: "Modern Armchair",
-        category: "Furniture",
-        price: "Rs. 42,000",
-    },
-    {
-        img: sunglassesImg,
-        name: "UV Sunglasses",
-        category: "Accessories",
-        price: "Rs. 2,199",
-    },
-];
-
-/* Small cards that float over the hero and tilt in 3D. */
-const FLOAT_CARDS = [PRODUCTS[4], PRODUCTS[7]];
-
 function Register() {
-
     const navigate = useNavigate();
 
     const [form, setForm] = useState({
@@ -121,84 +49,20 @@ function Register() {
 
     const [showPassword, setShowPassword] = useState(false);
 
-    /* ---------- Showcase state (UI only) ---------- */
-
-    const [slideIndex, setSlideIndex] = useState(0);
-
-    const [paused, setPaused] = useState(false);
-
-    const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-
-    /* ---------- Form-card life (UI only) ---------- */
-
-    const [cardTilt, setCardTilt] = useState({ rx: 0, ry: 0 });
-    const [cardSpot, setCardSpot] = useState({ x: 50, y: 30 });
-
     /* How many of the 6 fields are filled — drives the progress bar. */
     const filledCount = Object.values(form).filter(
         (value) => String(value).trim() !== ""
     ).length;
+
     const filledPercent = Math.round((filledCount / 6) * 100);
+
     const allFilled = filledCount === 6;
 
     const emailValid = /.+@.+\..+/.test(form.email);
+
     const passwordsMatch =
         form.password.length > 0 &&
         form.password === form.password_confirmation;
-
-    /* Subtle 3D tilt + spotlight that follows the mouse over the card. */
-    const handleCardMove = (event) => {
-        const rect =
-            event.currentTarget.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-
-        setCardTilt({
-            rx: (0.5 - y) * 5,
-            ry: (x - 0.5) * 5,
-        });
-        setCardSpot({ x: x * 100, y: y * 100 });
-    };
-
-    const resetCard = () => {
-        setCardTilt({ rx: 0, ry: 0 });
-    };
-
-    /* Auto-play the hero — one product every 4 seconds. */
-    useEffect(() => {
-        if (paused) {
-            return undefined;
-        }
-
-        const timer = setInterval(() => {
-            setSlideIndex((previous) => (previous + 1) % PRODUCTS.length);
-        }, 4000);
-
-        return () => clearInterval(timer);
-    }, [paused]);
-
-    const goToSlide = (index) => {
-        setSlideIndex(
-            (index + PRODUCTS.length) % PRODUCTS.length
-        );
-    };
-
-    /* 3D tilt — mouse position over the showcase panel. */
-    const handleTilt = (event) => {
-        const rect =
-            event.currentTarget.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-
-        setTilt({
-            rx: (0.5 - y) * 20,
-            ry: (x - 0.5) * 20,
-        });
-    };
-
-    const resetTilt = () => {
-        setTilt({ rx: 0, ry: 0 });
-    };
 
     const handleChange = (event) => {
         setForm({
@@ -228,7 +92,6 @@ function Register() {
             );
 
             navigate("/dashboard");
-
         } catch (error) {
             const validationErrors =
                 error.response?.data?.errors;
@@ -241,14 +104,12 @@ function Register() {
                     firstError ||
                         "Please check your information."
                 );
-
             } else {
                 setError(
                     error.response?.data?.message ||
                         "Registration failed. Please try again."
                 );
             }
-
         } finally {
             setLoading(false);
         }
@@ -276,6 +137,7 @@ function Register() {
         const hasLower = /[a-z]/.test(pw);
         const hasDigit = /[0-9]/.test(pw);
         const hasSymbol = /[^A-Za-z0-9]/.test(pw);
+
         const mixed = hasUpper && hasLower && (hasDigit || hasSymbol);
 
         if (pw.length < 8) {
@@ -289,255 +151,40 @@ function Register() {
         return { label: "Good", width: "66%", level: "good" };
     })();
 
-    const slide = PRODUCTS[slideIndex];
-
     return (
         <Box className="register-page">
-
-            <Box className="register-orb register-orb-one" />
-            <Box className="register-orb register-orb-two" />
-            <Box className="register-orb register-orb-three" />
             <Box className="register-dots" />
 
-            {/* =====================================================
-                LEFT — LIVING SHOP SHOWCASE
-            ===================================================== */}
+            <Box className="register-wrap">
+                {/* BRAND */}
+                <Box className="register-brand">
+                    <Box className="register-brand-icon">D</Box>
 
-            <Box
-                className="showcase-panel"
-                onMouseMove={handleTilt}
-                onMouseLeave={() => {
-                    resetTilt();
-                    setPaused(false);
-                }}
-                onMouseEnter={() => setPaused(true)}
-            >
+                    <Box>
+                        <Typography className="register-brand-name">
+                            DUKAAN
+                        </Typography>
 
-                <Box className="showcase-orb showcase-orb-one" />
-                <Box className="showcase-orb showcase-orb-two" />
-                <Box className="showcase-dots" />
-
-                <Box className="showcase-inner">
-
-                    {/* Brand */}
-                    <Box className="showcase-logo">
-                        <Box className="showcase-logo-icon">
-                            D
-                        </Box>
-                        <Box>
-                            <Typography className="showcase-logo-name">
-                                DUKAAN
-                            </Typography>
-                            <Typography className="showcase-logo-sub">
-                                PRO
-                            </Typography>
-                        </Box>
-                        <Typography className="showcase-live-badge">
-                            <span className="live-dot" />
-                            LIVE SHOP
+                        <Typography className="register-brand-subtitle">
+                            PRO
                         </Typography>
                     </Box>
-
-                    <Typography className="showcase-headline">
-                        Apni dukaan,
-                        <span> ab digital.</span>
-                    </Typography>
-
-                    {/* ---------- Hero slider ---------- */}
-                    <Box className="hero-stage">
-
-                        <Box
-                            key={slideIndex}
-                            className="hero-slide"
-                        >
-                            <img
-                                src={slide.img}
-                                alt={slide.name}
-                                className="hero-img"
-                            />
-                            <Box className="hero-shade" />
-                            <Box className="hero-info">
-                                <Typography className="hero-chip">
-                                    {slide.category}
-                                </Typography>
-                                <Typography className="hero-name">
-                                    {slide.name}
-                                </Typography>
-                                <Typography className="hero-price">
-                                    {slide.price}
-                                    <span> · In Stock</span>
-                                </Typography>
-                            </Box>
-                        </Box>
-
-                        <IconButton
-                            type="button"
-                            aria-label="Previous product"
-                            onClick={() => goToSlide(slideIndex - 1)}
-                            className="hero-arrow hero-arrow-left"
-                        >
-                            <ChevronLeft />
-                        </IconButton>
-
-                        <IconButton
-                            type="button"
-                            aria-label="Next product"
-                            onClick={() => goToSlide(slideIndex + 1)}
-                            className="hero-arrow hero-arrow-right"
-                        >
-                            <ChevronRight />
-                        </IconButton>
-
-                        <Box className="hero-dots">
-                            {PRODUCTS.map((product, index) => (
-                                <button
-                                    key={product.name}
-                                    type="button"
-                                    aria-label={`Show ${product.name}`}
-                                    onClick={() => goToSlide(index)}
-                                    className={`hero-dot ${
-                                        index === slideIndex
-                                            ? "active"
-                                            : ""
-                                    }`}
-                                />
-                            ))}
-                        </Box>
-
-                    </Box>
-
-                    {/* ---------- Floating 3D cards ---------- */}
-                    <Box className="float-cards">
-                        {FLOAT_CARDS.map((product, index) => {
-                            const depth =
-                                index === 0 ? 1 : -0.65;
-                            return (
-                                <Box
-                                    key={product.name}
-                                    className={`float-card float-card-${
-                                        index + 1
-                                    }`}
-                                    style={{
-                                        transform: `perspective(700px) rotateX(${
-                                            tilt.rx * depth
-                                        }deg) rotateY(${
-                                            tilt.ry * depth
-                                        }deg)`,
-                                    }}
-                                >
-                                    <img
-                                        src={product.img}
-                                        alt={product.name}
-                                        className="float-card-img"
-                                    />
-                                    <Box className="float-card-body">
-                                        <Typography className="float-card-name">
-                                            {product.name}
-                                        </Typography>
-                                        <Typography className="float-card-price">
-                                            {product.price}
-                                        </Typography>
-                                    </Box>
-                                    <Typography className="float-card-stock">
-                                        <span className="stock-dot" />
-                                        In Stock
-                                    </Typography>
-                                </Box>
-                            );
-                        })}
-                    </Box>
-
-                    {/* ---------- Feature strip ---------- */}
-                    <Box className="showcase-features">
-                        <Box className="showcase-feature">
-                            <Inventory2Outlined />
-                            <Typography>Stock control</Typography>
-                        </Box>
-                        <Box className="showcase-feature">
-                            <ReceiptLongOutlined />
-                            <Typography>Instant invoice</Typography>
-                        </Box>
-                        <Box className="showcase-feature">
-                            <TrendingUp />
-                            <Typography>Daily profit</Typography>
-                        </Box>
-                    </Box>
-
                 </Box>
 
-                {/* ---------- Marquee strip ---------- */}
-                <Box className="showcase-marquee">
-                    <Box className="marquee-track">
-                        {[...PRODUCTS, ...PRODUCTS].map(
-                            (product, index) => (
-                                <Box
-                                    key={`${product.name}-${index}`}
-                                    className="marquee-item"
-                                    title={`${product.name} — ${product.price}`}
-                                >
-                                    <img
-                                        src={product.img}
-                                        alt={product.name}
-                                        className="marquee-img"
-                                    />
-                                    <Box className="marquee-meta">
-                                        <Typography className="marquee-name">
-                                            {product.name}
-                                        </Typography>
-                                        <Typography className="marquee-price">
-                                            {product.price}
-                                        </Typography>
-                                    </Box>
-                                </Box>
-                            )
-                        )}
-                    </Box>
-                </Box>
-
-            </Box>
-
-            {/* =====================================================
-                RIGHT — FORM (same as V1)
-            ===================================================== */}
-
-            <Box className="register-form-side">
-
-                <Box
-                    className="register-card-tilt"
-                    onMouseMove={handleCardMove}
-                    onMouseLeave={resetCard}
-                    style={{
-                        transform: `perspective(900px) rotateX(${cardTilt.rx}deg) rotateY(${cardTilt.ry}deg)`,
-                        "--mx": `${cardSpot.x}%`,
-                        "--my": `${cardSpot.y}%`,
-                    }}
-                >
+                <Typography className="register-headline">
+                    Apni dukaan, <span>ab digital.</span>
+                </Typography>
 
                 <Paper
                     className="register-card"
                     elevation={0}
                 >
-
-                    {/* BRAND */}
-                    <Box className="register-brand">
-                        <Box className="register-brand-icon">
-                            D
-                        </Box>
-                        <Box>
-                            <Typography className="register-brand-name">
-                                DUKAAN
-                            </Typography>
-                            <Typography className="register-brand-subtitle">
-                                PRO
-                            </Typography>
-                        </Box>
-                    </Box>
-
                     {/* HEADING */}
                     <Box className="register-heading">
                         <Typography className="register-title">
                             Create your account
                         </Typography>
+
                         <Typography className="register-description">
                             Set up your shop and start managing your business
                         </Typography>
@@ -551,10 +198,12 @@ function Register() {
                                     ? "All set — ready to go!"
                                     : "Setting up your shop…"}
                             </Typography>
+
                             <Typography className="profile-progress-percent">
                                 {filledPercent}%
                             </Typography>
                         </Box>
+
                         <Box className="profile-progress-track">
                             <Box
                                 className={`profile-progress-fill ${
@@ -581,7 +230,6 @@ function Register() {
                         onSubmit={handleSubmit}
                         className="register-form"
                     >
-
                         <TextField
                             fullWidth
                             required
@@ -729,6 +377,7 @@ function Register() {
                                     ),
                                 }}
                             />
+
                             <Box className="password-strength">
                                 <Box className="strength-bar-track">
                                     <Box
@@ -738,6 +387,7 @@ function Register() {
                                         }}
                                     />
                                 </Box>
+
                                 <Typography
                                     className={`strength-label ${passwordStrength.level}`}
                                 >
@@ -780,7 +430,6 @@ function Register() {
                                 ? "Creating account..."
                                 : "Create Dukaan Pro Account"}
                         </Button>
-
                     </Box>
 
                     {/* LOGIN */}
@@ -788,6 +437,7 @@ function Register() {
                         <Typography>
                             Already have an account?
                         </Typography>
+
                         <Button
                             onClick={() => navigate("/login")}
                             className="register-login-button"
@@ -799,16 +449,10 @@ function Register() {
                     <Typography className="register-footer">
                         Dukaan Pro · Inventory Management
                     </Typography>
-
                 </Paper>
-
-                </Box>
-
             </Box>
-
         </Box>
     );
-
 }
 
 export default Register;
